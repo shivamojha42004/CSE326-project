@@ -1,0 +1,360 @@
+/* Faculty Feedback & Course Evaluation Portal - style.css
+   CSE326 Internet Programming (Unit III: CSS) - simple version */
+
+/* ---------- Basic styles ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f8;
+  color: #222222;
+  line-height: 1.5;
+}
+
+h1, h2 {
+  margin: 0 0 10px 0;
+}
+
+.muted {
+  color: #666666;
+  font-size: 14px;
+}
+
+/* needed so the hidden attribute works with our display rules */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #3f51b5;
+  color: white;
+  padding: 15px 30px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand svg {
+  margin-right: 10px;
+}
+
+.brand h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+nav button {
+  background-color: white;
+  color: #3f51b5;
+  border: none;
+  padding: 8px 14px;
+  margin-left: 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background-color: #dde2ff;
+}
+
+/* ---------- Main layout ---------- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  color: #666666;
+  font-size: 14px;
+}
+
+/* ---------- Home / hero section ---------- */
+.hero-text {
+  margin-bottom: 20px;
+}
+
+.hero-text h2 {
+  font-size: 32px;
+}
+
+.hero-text h2 span {
+  color: #3f51b5;
+}
+
+.tag {
+  display: inline-block;
+  background-color: #dde2ff;
+  color: #3f51b5;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.chips {
+  padding: 0;
+}
+
+.chips li {
+  display: inline-block;
+  background-color: white;
+  border: 1px solid #cccccc;
+  padding: 5px 10px;
+  margin: 4px 4px 0 0;
+  border-radius: 4px;
+  font-size: 14px;
+  list-style: none;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-top: 4px solid #3f51b5;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Forms ---------- */
+form div {
+  margin-bottom: 12px;
+}
+
+fieldset {
+  border: 1px solid #cccccc;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+legend {
+  font-weight: bold;
+  color: #3f51b5;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+label.req::after {
+  content: " *";
+  color: red;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  font-size: 15px;
+  border: 1px solid #999999;
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #3f51b5;
+  outline: none;
+}
+
+input[readonly] {
+  background-color: #eeeeee;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.radios label {
+  display: inline-block;
+  font-weight: normal;
+  margin-right: 20px;
+}
+
+.err {
+  color: red;
+  font-size: 13px;
+  margin: 3px 0 0 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  background-color: #3f51b5;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #2c3a8c;
+}
+
+.btn.alt {
+  background-color: white;
+  color: #3f51b5;
+  border: 1px solid #3f51b5;
+}
+
+.btn.alt:hover {
+  background-color: #dde2ff;
+}
+
+.tabs {
+  margin: 15px 0;
+}
+
+.tabs .btn {
+  margin-right: 8px;
+}
+
+/* ---------- Star rating ---------- */
+.star {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: #cccccc;
+  cursor: pointer;
+}
+
+.star.on {
+  color: orange;
+}
+
+/* ---------- Admin dashboard ---------- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  padding: 15px;
+  margin: 0 10px 10px 0;
+  width: 200px;
+  text-align: center;
+  color: #666666;
+}
+
+.stat strong {
+  display: block;
+  font-size: 28px;
+  color: #3f51b5;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+th {
+  background-color: #3f51b5;
+  color: white;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #dddddd;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f6f7fc;
+}
+
+/* simple bar chart */
+.bar {
+  background-color: #e0e0e0;
+  height: 12px;
+  min-width: 100px;
+}
+
+.bar span {
+  display: block;
+  height: 12px;
+  background-color: #3f51b5;
+}
+
+.comments article {
+  border-left: 4px solid #3f51b5;
+  background-color: #f6f7fc;
+  padding: 8px 12px;
+  margin: 10px 0;
+}
+
+aside ul {
+  padding-left: 20px;
+}
+
+/* ---------- Toast message ---------- */
+.toast {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #222222;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 4px;
+}
+
+.toast.show {
+  display: block;
+}
+
+.toast.bad {
+  background-color: red;
+}
+
+/* ---------- Responsive (small screens) ---------- */
+@media (max-width: 600px) {
+  header {
+    padding: 10px 15px;
+  }
+
+  .hero-text h2 {
+    font-size: 24px;
+  }
+
+  .stat {
+    width: 100%;
+    margin-right: 0;
+  }
+}

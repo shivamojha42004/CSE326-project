@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Faculty Feedback and Course Evaluation Portal">
+<title>Faculty Feedback &amp; Course Evaluation Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stylenew.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<!-- ===== SEMANTIC HTML (Unit II) ===== -->
+<header>
+  <div class="brand">
+    <svg width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Portal logo"><circle cx="18" cy="18" r="16" fill="#fff" opacity=".25"/><polygon points="18,6 21.5,14 30,15 23.5,21 25.5,30 18,25.5 10.5,30 12.5,21 6,15 14.5,14" fill="#fbbf24"/></svg>
+    <h1>Faculty Feedback &amp; Course Evaluation Portal</h1>
+  </div>
+  <nav aria-label="Main navigation">
+    <button id="navAuth" type="button" data-view="auth">Login / Register</button>
+    <button id="navFeedback" type="button" data-view="feedback" hidden>Give Feedback</button>
+    <button id="navAdmin" type="button" data-view="admin" hidden>Admin Dashboard</button>
+    <button id="navOut" type="button" hidden>Logout</button>
+  </nav>
+</header>
+
+<main>
+  <!-- AUTH VIEW -->
+  <section id="auth" aria-labelledby="authH">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="tag">&#127891; Student Voice Matters</span>
+        <h2>Share feedback. <span>Improve teaching.</span></h2>
+        <p>Rate your courses and faculty in under a minute, anonymously if you wish, and help the university make learning better for everyone.</p>
+        <ul class="chips">
+          <li>&#11088; Star ratings</li>
+          <li>&#128274; Anonymous option</li>
+          <li>&#128202; Live analytics</li>
+          <li>&#9989; One review per course</li>
+        </ul>
+      </div>
+    <article class="card auth-card">
+      <h2 id="authH">Welcome back</h2>
+      <p class="muted">Students register and log in to submit feedback. Admin demo login: <b>admin@portal.edu</b> / <b>Admin@123</b></p>
+      <div class="tabs">
+        <button type="button" class="btn" id="tabLogin">Login</button>
+        <button type="button" class="btn alt" id="tabReg">Register</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <div><label class="req" for="lEmail">Email</label><input type="email" id="lEmail" autocomplete="username" placeholder="you@example.com"><p class="err" id="lEmailE"></p></div>
+        <div><label class="req" for="lPass">Password</label><input type="password" id="lPass" autocomplete="current-password"><p class="err" id="lPassE"></p></div>
+        <button class="btn" type="submit">Login</button>
+      </form>
+      <form id="regForm" class="two" novalidate hidden>
+        <div><label class="req" for="rName">Full name</label><input type="text" id="rName"><p class="err" id="rNameE"></p></div>
+        <div><label class="req" for="rReg">Registration no. (8 digits)</label><input type="text" id="rReg" inputmode="numeric" maxlength="8"><p class="err" id="rRegE"></p></div>
+        <div><label class="req" for="rEmail">Email</label><input type="email" id="rEmail"><p class="err" id="rEmailE"></p></div>
+        <div><label class="req" for="rPass">Password</label><input type="password" id="rPass" autocomplete="new-password"><p class="err" id="rPassE"></p></div>
+        <div class="full"><button class="btn" type="submit">Create account</button></div>
+      </form>
+    </article>
+    </div>
+  </section>
+
+  <!-- FEEDBACK VIEW -->
+  <section id="feedback" aria-labelledby="fbH" hidden>
+    <article class="card">
+      <h2 id="fbH">Submit Course Feedback</h2>
+      <p class="muted" id="welcome"></p>
+      <form id="fbForm" novalidate>
+        <div class="two" style="display:grid;gap:1rem">
+          <div><label class="req" for="course">Course</label>
+            <select id="course"><option value="">-- Select a course --</option></select><p class="err" id="courseE"></p></div>
+          <div><label for="faculty">Faculty (auto-mapped)</label><input type="text" id="faculty" readonly placeholder="Select a course first"></div>
+        </div>
+        <fieldset>
+          <legend>Rate your experience</legend>
+          <label class="req">Overall rating</label>
+          <div class="stars" id="stars" role="radiogroup" aria-label="Overall rating"></div><p class="err" id="starE"></p>
+          <label for="clarity" style="margin-top:.8rem">Teaching clarity: <output id="clarityOut">5</output>/10</label>
+          <input type="range" id="clarity" min="1" max="10" value="5">
+          <label for="pace" style="margin-top:.8rem">Course pace</label>
+          <select id="pace"><option value="1">Too slow</option><option value="2" selected>Just right</option><option value="3">Too fast</option></select>
+          <label style="margin-top:.8rem">Would you recommend this faculty?</label>
+          <div class="radios">
+            <label><input type="radio" name="rec" value="Yes" checked> Yes</label>
+            <label><input type="radio" name="rec" value="No"> No</label>
+          </div>
+        </fieldset>
+        <div><label for="comment">Comments (optional, max 300 characters)</label>
+          <textarea id="comment" rows="4" maxlength="300"></textarea>
+          <p class="muted"><span id="count">0</span>/300</p><p class="err" id="commentE"></p></div>
+        <label style="font-weight:400"><input type="checkbox" id="anon"> Submit anonymously</label>
+        <button class="btn" type="submit">Submit feedback</button>
+      </form>
+    </article>
+    <aside class="card"><h2>Your submissions</h2><ul id="mine"></ul></aside>
+  </section>
+
+  <!-- ADMIN VIEW -->
+  <section id="admin" aria-labelledby="adH" hidden>
+    <h2 id="adH">Admin Dashboard</h2>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <label for="filter">Filter by course</label>
+      <select id="filter"><option value="all">All courses</option></select>
+    </div>
+    <div class="card table-wrap">
+      <table>
+        <caption>Course-wise &amp; faculty-wise analysis</caption>
+        <thead><tr><th scope="col">Course</th><th scope="col">Faculty</th><th scope="col">Responses</th><th scope="col">Avg rating</th><th scope="col">Avg clarity</th><th scope="col">Rating chart</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="card comments"><h2>Recent comments</h2><div id="comments"></div></div>
+    <button class="btn alt" type="button" id="reset">Reset all data</button>
+  </section>
+</main>
+
+<footer>CSE326 Internet Programming Project &middot; Built with HTML5, CSS3 &amp; JavaScript</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
